@@ -35,6 +35,12 @@ jobs:
       - name: Tests de mutation (PIT, seuil 80 %)
         if: steps.presence.outputs.exists == 'true'
         run: mvn -B -ntp -Pmutation org.pitest:pitest-maven:mutationCoverage 2>&1 | tee ../pit.log; exit ${PIPESTATUS[0]}
+      - name: Bilan des tests
+        if: always() && steps.presence.outputs.exists == 'true'
+        working-directory: .
+        run: |
+          grep -E "^\[(INFO|WARNING|ERROR)\] Tests run: [0-9]+, Failures: [0-9]+, Errors: [0-9]+, Skipped: [0-9]+$" backend.log 2>/dev/null \
+            | sed 's/^.*Tests run/::notice::Tests run/' || true
       - name: Score de mutation
         if: always() && steps.presence.outputs.exists == 'true'
         working-directory: .

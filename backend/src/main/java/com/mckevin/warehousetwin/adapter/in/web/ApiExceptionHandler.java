@@ -3,6 +3,8 @@ package com.mckevin.warehousetwin.adapter.in.web;
 import com.mckevin.warehousetwin.application.DuplicateScenarioNameException;
 import com.mckevin.warehousetwin.domain.model.InvalidScenarioException;
 import com.mckevin.warehousetwin.domain.model.NotFoundException;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -15,6 +17,7 @@ import java.util.List;
 
 /** Traduit les erreurs en réponses RFC 7807, avec la liste des problèmes en français. */
 @RestControllerAdvice
+@Order(Ordered.HIGHEST_PRECEDENCE)
 class ApiExceptionHandler {
 
     @ExceptionHandler(InvalidScenarioException.class)
