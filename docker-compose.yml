@@ -1,0 +1,43 @@
+# Quai 7 – environnement complet de démonstration
+#   docker compose up -d --build   puis   http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: warehousetwin
+      POSTGRES_USER: warehousetwin
+      POSTGRES_PASSWORD: warehousetwin
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U warehousetwin -d warehousetwin"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/warehousetwin
+      DB_USERNAME: warehousetwin
+      DB_PASSWORD: warehousetwin
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    # L'interface n'est exposée qu'une fois l'API prête : pas d'erreur au premier chargement
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: on-failure
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:
