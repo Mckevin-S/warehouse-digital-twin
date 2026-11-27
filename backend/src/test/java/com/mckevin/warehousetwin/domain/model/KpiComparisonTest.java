@@ -28,7 +28,7 @@ class KpiComparisonTest {
         assertThat(d.get("averageTruckWaitMinutes").delta()).isEqualTo(-7.5);
         assertThat(d.get("dockUtilization").a()).isEqualTo(60.0);
         assertThat(d.get("dockUtilization").b()).isEqualTo(75.0);
-        assertThat(d.get("dockUtilization").verdict()).isEqualTo(KpiComparison.Verdict.IMPROVED);
+        assertThat(d.get("dockUtilization").verdict()).isEqualTo(KpiComparison.Verdict.CHANGED);
         assertThat(d.get("palletsRefused").verdict()).isEqualTo(KpiComparison.Verdict.UNCHANGED);
         assertThat(d.get("ordersShipped").verdict()).isEqualTo(KpiComparison.Verdict.WORSENED);
         assertThat(d.get("serviceLevel").delta()).isEqualTo(10.0);

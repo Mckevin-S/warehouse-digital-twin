@@ -82,7 +82,7 @@ export interface RunDetail {
   timeline: TimelinePoint[];
 }
 
-export type Verdict = 'IMPROVED' | 'WORSENED' | 'UNCHANGED';
+export type Verdict = 'IMPROVED' | 'WORSENED' | 'UNCHANGED' | 'CHANGED';
 
 export interface Difference {
   key: string;
