@@ -62,7 +62,7 @@ class WarehouseSimulationTest {
     @DisplayName("sans réception et sans stock, aucune commande ne part et le taux de service s'effondre")
     void noStockNoShipping() {
         Kpis k = WarehouseSimulation.run(ScenarioBuilder.reference()
-                .initialStock(0).truckInterarrivalMinutes(100_000).durationHours(24).build()).kpis();
+                .initialStock(0).truckInterarrivalMinutes(1e9).durationHours(24).build()).kpis();
 
         assertThat(k.ordersShipped()).isZero();
         assertThat(k.ordersBacklogAtEnd()).isEqualTo(k.ordersReceived());

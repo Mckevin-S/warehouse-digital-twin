@@ -18,9 +18,9 @@ class ScenarioParametersTest {
     @Test
     @DisplayName("liste toutes les erreurs d'un scénario incohérent en une seule fois")
     void reportsEveryError() {
-        InvalidScenarioException e = catchThrowableOfType(InvalidScenarioException.class, () -> ScenarioBuilder.reference()
+        InvalidScenarioException e = catchThrowableOfType(() -> ScenarioBuilder.reference()
                 .durationHours(0).docks(0).pickers(0).initialStock(-1).truckInterarrivalMinutes(0)
-                .palletsPerTruck(5, 3).build());
+                .palletsPerTruck(5, 3).build(), InvalidScenarioException.class);
 
         assertThat(e.errors()).containsExactlyInAnyOrder(
                 "La durée doit être comprise entre 1 et 720 heures.",
@@ -67,6 +67,6 @@ class ScenarioParametersTest {
     }
 
     private static java.util.List<String> errorsOf(ScenarioBuilder builder) {
-        return catchThrowableOfType(InvalidScenarioException.class, builder::build).errors();
+        return catchThrowableOfType(builder::build, InvalidScenarioException.class).errors();
     }
 }

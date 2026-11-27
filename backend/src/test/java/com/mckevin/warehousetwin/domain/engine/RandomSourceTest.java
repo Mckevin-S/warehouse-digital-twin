@@ -1,6 +1,7 @@
 package com.mckevin.warehousetwin.domain.engine;
 
 import net.jqwik.api.ForAll;
+import net.jqwik.api.Label;
 import net.jqwik.api.Property;
 import net.jqwik.api.constraints.DoubleRange;
 import net.jqwik.api.constraints.IntRange;
@@ -15,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class RandomSourceTest {
 
     @Property(tries = 50)
-    @DisplayName("la même graine produit la même suite de tirages")
+    @Label("la même graine produit la même suite de tirages")
     void sameSeedSameSequence(@ForAll long seed) {
         RandomSource a = new RandomSource(seed);
         RandomSource b = new RandomSource(seed);
@@ -26,7 +27,7 @@ class RandomSourceTest {
     }
 
     @Property(tries = 200)
-    @DisplayName("les entiers uniformes restent dans les bornes, incluses")
+    @Label("les entiers uniformes restent dans les bornes, incluses")
     void uniformIntStaysInBounds(@ForAll long seed, @ForAll @IntRange(min = 1, max = 50) int min,
                                  @ForAll @IntRange(min = 0, max = 50) int width) {
         RandomSource random = new RandomSource(seed);
@@ -35,7 +36,7 @@ class RandomSourceTest {
     }
 
     @Property(tries = 100)
-    @DisplayName("les durées exponentielles valent au moins une seconde")
+    @Label("les durées exponentielles valent au moins une seconde")
     void exponentialIsAtLeastOneSecond(@ForAll long seed, @ForAll @DoubleRange(min = 0.01, max = 10_000) double mean) {
         assertThat(new RandomSource(seed).exponentialSeconds(mean)).isGreaterThanOrEqualTo(1);
     }

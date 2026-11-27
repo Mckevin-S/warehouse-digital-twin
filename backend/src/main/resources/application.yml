@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: warehouse-digital-twin
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/warehousetwin}
+    username: ${DB_USERNAME:warehousetwin}
+    password: ${DB_PASSWORD:warehousetwin}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    default-property-inclusion: non_null
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
